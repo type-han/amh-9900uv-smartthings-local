@@ -3,6 +3,8 @@ name: amh-9900uv.v1
 #   분무량 = level(23) + auto_mode(101)를 한 목록으로. 목표 습도 = 45–100% 목록 (앱 범위와 같음).
 #   카테고리는 main에만 (하위 컴포넌트에 카테고리를 붙이면 앱이 스위치마다 타이머를 붙임).
 #   타이머(DP 19)는 넣지 않음 (자동화로 대신).
+#   v1.1 (2026-12-30): 루틴 화면은 mode의 supportedModes(동적 목록)를 읽지 못해 분무량·목표 습도를
+#   고를 수 없었다 → 고정 선택지를 넣은 device config(presentation/device-config.json)를 metadata로 연결.
 components:
   - id: main
     label: "가습기"
@@ -45,6 +47,9 @@ components:
     capabilities:
       - id: switch
         version: 1
+metadata:
+  mnmn: SmartThingsCommunity
+  vid: c65f171c-7cc6-3a55-9b3b-b1382460ee4f
 preferences:
   - name: ipAddress
     title: "가습기 IP 주소"

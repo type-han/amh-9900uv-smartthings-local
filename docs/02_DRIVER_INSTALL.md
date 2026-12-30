@@ -34,6 +34,12 @@
 
 > 이후 드라이버를 고쳐서 다시 올릴 때도 3번 명령 하나면 됩니다. 기기 설정값은 유지됩니다.
 
+> 루틴에서 분무량·목표 습도 선택지가 비어 있으면: 프로필의 `metadata.vid`가 가리키는 화면 설정을 계정에서 찾지 못한 경우입니다. 직접 만들어 vid를 바꾼 뒤 3번 명령으로 다시 올리세요.
+> ```bash
+> smartthings presentation:device-config:create -i presentation/device-config.json   # 출력의 vid를 메모
+> ```
+> `driver/profiles/amh-9900uv-v1.yml`의 `metadata.vid`를 그 값으로 바꿉니다.
+
 ## 2-2. 로그 보기
 
 허브 IP는 공유기 DHCP 목록이나 `smartthings devices <허브ID> -j`의 `localIP`로 확인합니다.

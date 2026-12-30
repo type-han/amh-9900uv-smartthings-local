@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0 — 2026-12-30
+
+- 루틴(자동화)의 동작·조건에서 분무량과 목표 습도를 고를 수 있게 함. SmartThings 루틴 화면은 `mode`의 `supportedModes`(드라이버가 보내는 동적 목록)를 읽지 못해 선택지가 비어 있었다 → 고정 선택지를 넣은 device config([presentation/device-config.json](presentation/device-config.json))를 만들고 프로필 `metadata.vid`로 연결
+- 상세 화면·루틴에서 두 항목 이름이 "모드" 대신 "분무량", "목표 습도"로 보임
+- 드라이버 코드는 바뀌지 않음. 다시 설치하면 기존 기기에도 새 화면 설정이 적용된다 (앱을 다시 열어야 보일 수 있음)
+
 ## 1.0.0 — 2026-11-22
 
 첫 공개 버전.

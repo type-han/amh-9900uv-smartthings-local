@@ -1,0 +1,457 @@
+{
+  "type": "profile",
+  "dashboard": {
+    "states": [
+      {
+        "component": "main",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "composite": false
+      }
+    ],
+    "actions": [
+      {
+        "component": "main",
+        "capability": "switch",
+        "version": 1
+      }
+    ],
+    "basicPlus": []
+  },
+  "detailView": [
+    {
+      "component": "main",
+      "capability": "switch",
+      "version": 1,
+      "values": [],
+      "patch": []
+    },
+    {
+      "component": "main",
+      "capability": "relativeHumidityMeasurement",
+      "version": 1,
+      "values": [],
+      "patch": []
+    },
+    {
+      "component": "main",
+      "capability": "refresh",
+      "version": 1,
+      "values": [],
+      "patch": []
+    },
+    {
+      "component": "mist",
+      "capability": "mode",
+      "version": 1,
+      "values": [],
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/0/label",
+          "value": "분무량"
+        }
+      ]
+    },
+    {
+      "component": "humidityTarget",
+      "capability": "mode",
+      "version": 1,
+      "values": [],
+      "patch": [
+        {
+          "op": "replace",
+          "path": "/0/label",
+          "value": "목표 습도"
+        }
+      ]
+    },
+    {
+      "component": "heat",
+      "capability": "switch",
+      "version": 1,
+      "values": [],
+      "patch": []
+    },
+    {
+      "component": "sterilize",
+      "capability": "switch",
+      "version": 1,
+      "values": [],
+      "patch": []
+    },
+    {
+      "component": "sleep",
+      "capability": "switch",
+      "version": 1,
+      "values": [],
+      "patch": []
+    },
+    {
+      "component": "childLock",
+      "capability": "switch",
+      "version": 1,
+      "values": [],
+      "patch": []
+    }
+  ],
+  "automation": {
+    "conditions": [
+      {
+        "component": "main",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "main",
+        "capability": "relativeHumidityMeasurement",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "mist",
+        "capability": "mode",
+        "version": 1,
+        "values": [],
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/0/label",
+            "value": "분무량"
+          },
+          {
+            "op": "replace",
+            "path": "/0/list/alternatives",
+            "value": [
+              {
+                "key": "1단계",
+                "value": "1단계",
+                "type": "active"
+              },
+              {
+                "key": "2단계",
+                "value": "2단계",
+                "type": "active"
+              },
+              {
+                "key": "3단계",
+                "value": "3단계",
+                "type": "active"
+              },
+              {
+                "key": "자동",
+                "value": "자동",
+                "type": "active"
+              }
+            ]
+          },
+          {
+            "op": "remove",
+            "path": "/0/list/supportedValues"
+          }
+        ],
+        "exclusion": []
+      },
+      {
+        "component": "humidityTarget",
+        "capability": "mode",
+        "version": 1,
+        "values": [],
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/0/label",
+            "value": "목표 습도"
+          },
+          {
+            "op": "replace",
+            "path": "/0/list/alternatives",
+            "value": [
+              {
+                "key": "45%",
+                "value": "45%",
+                "type": "active"
+              },
+              {
+                "key": "50%",
+                "value": "50%",
+                "type": "active"
+              },
+              {
+                "key": "55%",
+                "value": "55%",
+                "type": "active"
+              },
+              {
+                "key": "60%",
+                "value": "60%",
+                "type": "active"
+              },
+              {
+                "key": "65%",
+                "value": "65%",
+                "type": "active"
+              },
+              {
+                "key": "70%",
+                "value": "70%",
+                "type": "active"
+              },
+              {
+                "key": "75%",
+                "value": "75%",
+                "type": "active"
+              },
+              {
+                "key": "80%",
+                "value": "80%",
+                "type": "active"
+              },
+              {
+                "key": "85%",
+                "value": "85%",
+                "type": "active"
+              },
+              {
+                "key": "90%",
+                "value": "90%",
+                "type": "active"
+              },
+              {
+                "key": "95%",
+                "value": "95%",
+                "type": "active"
+              },
+              {
+                "key": "100%",
+                "value": "100%",
+                "type": "active"
+              }
+            ]
+          },
+          {
+            "op": "remove",
+            "path": "/0/list/supportedValues"
+          }
+        ],
+        "exclusion": []
+      },
+      {
+        "component": "heat",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "sterilize",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "sleep",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "childLock",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      }
+    ],
+    "actions": [
+      {
+        "component": "main",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "main",
+        "capability": "refresh",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "mist",
+        "capability": "mode",
+        "version": 1,
+        "values": [],
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/0/label",
+            "value": "분무량"
+          },
+          {
+            "op": "replace",
+            "path": "/0/list/alternatives",
+            "value": [
+              {
+                "key": "1단계",
+                "value": "1단계",
+                "type": "active"
+              },
+              {
+                "key": "2단계",
+                "value": "2단계",
+                "type": "active"
+              },
+              {
+                "key": "3단계",
+                "value": "3단계",
+                "type": "active"
+              },
+              {
+                "key": "자동",
+                "value": "자동",
+                "type": "active"
+              }
+            ]
+          },
+          {
+            "op": "remove",
+            "path": "/0/list/supportedValues"
+          }
+        ],
+        "exclusion": []
+      },
+      {
+        "component": "humidityTarget",
+        "capability": "mode",
+        "version": 1,
+        "values": [],
+        "patch": [
+          {
+            "op": "replace",
+            "path": "/0/label",
+            "value": "목표 습도"
+          },
+          {
+            "op": "replace",
+            "path": "/0/list/alternatives",
+            "value": [
+              {
+                "key": "45%",
+                "value": "45%",
+                "type": "active"
+              },
+              {
+                "key": "50%",
+                "value": "50%",
+                "type": "active"
+              },
+              {
+                "key": "55%",
+                "value": "55%",
+                "type": "active"
+              },
+              {
+                "key": "60%",
+                "value": "60%",
+                "type": "active"
+              },
+              {
+                "key": "65%",
+                "value": "65%",
+                "type": "active"
+              },
+              {
+                "key": "70%",
+                "value": "70%",
+                "type": "active"
+              },
+              {
+                "key": "75%",
+                "value": "75%",
+                "type": "active"
+              },
+              {
+                "key": "80%",
+                "value": "80%",
+                "type": "active"
+              },
+              {
+                "key": "85%",
+                "value": "85%",
+                "type": "active"
+              },
+              {
+                "key": "90%",
+                "value": "90%",
+                "type": "active"
+              },
+              {
+                "key": "95%",
+                "value": "95%",
+                "type": "active"
+              },
+              {
+                "key": "100%",
+                "value": "100%",
+                "type": "active"
+              }
+            ]
+          },
+          {
+            "op": "remove",
+            "path": "/0/list/supportedValues"
+          }
+        ],
+        "exclusion": []
+      },
+      {
+        "component": "heat",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "sterilize",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "sleep",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      },
+      {
+        "component": "childLock",
+        "capability": "switch",
+        "version": 1,
+        "values": [],
+        "patch": [],
+        "exclusion": []
+      }
+    ]
+  }
+}
