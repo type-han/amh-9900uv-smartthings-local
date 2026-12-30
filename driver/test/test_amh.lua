@@ -48,6 +48,13 @@ eq("target 40% refused", amh.target_command("40%"), nil)
 eq("target 63% refused", amh.target_command("63%"), nil)
 eq("modes count", #amh.TARGET_MODES, 12)
 
+-- 전원 켤 때 기본값
+eq("power on preset", amh.power_on_command({ ["101"] = false }),
+   { ["13"] = 55, ["23"] = "level_3", ["26"] = true, ["21"] = true })
+eq("power on preset from auto", amh.power_on_command({ ["101"] = true }),
+   { ["101"] = false, ["13"] = 55, ["23"] = "level_3", ["26"] = true, ["21"] = true })
+eq("power on preset safe", amh.is_safe(amh.power_on_command({ ["101"] = true })), true)
+
 -- 안전 검사
 eq("safe ok", amh.is_safe({ ["1"] = true, ["23"] = "level_2", ["13"] = 45 }), true)
 eq("unsafe timer", (amh.is_safe({ ["19"] = "1h" })), nil)

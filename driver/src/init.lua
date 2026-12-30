@@ -4,17 +4,19 @@
 local Driver = require "st.driver"
 local capabilities = require "st.capabilities"
 local log = require "log"
+local cosock = require "cosock"
 local client_mod = require "client"
 local amh = require "amh"
+local power_on = require "power_on"
 
 local okj, json = pcall(require, "st.json")
 if not okj then json = require "dkjson" end
 
 local DNI = "tuya-amh-9900uv-1"
 local PROFILE = "amh-9900uv.v1"
-local POWER_ON_DELAY = 1.5 -- 초. 전원을 켠 뒤 다음 명령까지
 
 local clients = {} -- device.id -> client
+local powers = {}  -- device.id -> power_on (client와 함께 만들고 없앤다)
 
 math.randomseed(os.time())
 
@@ -56,18 +58,39 @@ end
 
 -- 가습기가 꺼져 있으면 먼저 켜고 잠시 뒤에 fn 실행 (앱은 꺼진 상태에서 다른 조작을 막는다)
 local function with_power_on(device, fn)
-  if state_of(device)["1"] == true then
-    fn()
-  else
-    send(device, { ["1"] = true })
-    device.thread:call_with_delay(POWER_ON_DELAY, fn)
-  end
+  local p = powers[device.id]
+  if p then p:run(fn) else log.warn("no connection for " .. device.label) end
+end
+
+local function new_power(device)
+  return power_on.new({
+    -- 소켓 작업(cosock)에서도 부르므로 device.thread 대신 cosock 작업으로 기다린다
+    after = function(secs, fn)
+      cosock.spawn(function()
+        cosock.socket.sleep(secs)
+        fn()
+      end, "power-on-timer")
+    end,
+    power_on = function() send(device, { ["1"] = true }) end,
+    on_preset = function()
+      -- 기기 설정에서 끈 경우만 건너뛴다 (설정값이 아직 없으면 기본값인 켜짐)
+      if (device.preferences or {}).powerOnPreset == false then
+        log.info("humidifier turned on; preset is disabled in settings")
+        return
+      end
+      log.info("humidifier turned on; applying preset")
+      send(device, amh.power_on_command(state_of(device)))
+    end,
+    warn = log.warn,
+  })
 end
 
 ----------------------------------------------------------------------
 -- 가습기 → SmartThings
 ----------------------------------------------------------------------
 local function apply(device, changed, state)
+  local p = powers[device.id]
+  if p then p:observe(changed["1"]) end
   for _, u in ipairs(amh.updates(changed, state)) do
     if u.kind == "switch" then
       emit(device, u.component, u.value == "on" and capabilities.switch.switch.on() or capabilities.switch.switch.off())
@@ -87,6 +110,10 @@ local function stop_client(device)
   if c then
     c:stop()
     clients[device.id] = nil
+  end
+  if powers[device.id] then
+    powers[device.id]:cancel()
+    powers[device.id] = nil
   end
 end
 
@@ -110,6 +137,7 @@ local function start_client(device)
     end,
   })
   clients[device.id] = c
+  powers[device.id] = new_power(device)
   c:start()
 end
 
@@ -120,9 +148,15 @@ local function switch_handler(value)
   return function(_, device, command)
     local dp = amh.SWITCH_DPS[command.component]
     if not dp then return end
+    local p = powers[device.id]
     if command.component == "main" then
-      send(device, { [dp] = value })
-    elseif value == false and state_of(device)["1"] ~= true then
+      if value and p then
+        p:start()
+      else
+        if p then p:cancel() end
+        send(device, { [dp] = value })
+      end
+    elseif value == false and state_of(device)["1"] ~= true and not (p and p:is_starting()) then
       -- 꺼진 상태에서 끄기: 끄려고 전원을 켜지 않는다. 화면은 현재 값으로 되돌린다.
       log.info("humidifier is off; ignoring " .. command.component .. " off")
       local cur = state_of(device)[dp]

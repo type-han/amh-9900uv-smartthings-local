@@ -83,6 +83,19 @@ function M.target_command(mode)
   return nil
 end
 
+-- 전원이 켜질 때 자동으로 맞추는 값. 기기는 켤 때마다 100%, 2단계, 가열·살균 off로 돌아간다.
+M.POWER_ON_PRESET = { target = "55%", mist = "3단계", heat = true, sterilize = true }
+
+-- 보고된 상태와 비교하지 않고 항상 전부 보낸다 (기기가 켜질 때 바뀐 값을 모두 push하지는 않음)
+function M.power_on_command(state)
+  local p = M.POWER_ON_PRESET
+  local dps = M.mist_command(p.mist, state) -- 자동이 켜져 있으면 101 false도 포함
+  for k, v in pairs(M.target_command(p.target)) do dps[k] = v end
+  dps[M.SWITCH_DPS.heat] = p.heat
+  dps[M.SWITCH_DPS.sterilize] = p.sterilize
+  return dps
+end
+
 function M.trim(s)
   if type(s) ~= "string" then return nil end
   s = s:match("^%s*(.-)%s*$")

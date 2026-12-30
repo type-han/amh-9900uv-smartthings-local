@@ -74,6 +74,7 @@ tuya connected to 192.168.1.50:6668
 ```bash
 lua5.3 test/test_crypto.lua    # AES / SHA-256 / HMAC / 3.4 프레임·협상 (네트워크 없음, 기준 벡터와 비교)
 lua5.3 test/test_amh.lua       # DP ↔ SmartThings 매핑, 안전 검사
+lua5.3 test/test_power_on.lua  # 전원을 켤 때 자동 설정과 명령 순서
 TUYA_KEY=<LocalKey> lua5.3 test/test_live.lua <IP> <DeviceID> 20     # 실기기: 협상 → 조회 → 목표 습도 ±5 후 복원
 ```
 

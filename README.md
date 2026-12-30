@@ -55,6 +55,9 @@ Tuya 기반 WiFi 가습기 **AMH-9900UV**를 클라우드 없이, 집 LAN 안에
 | 목표 습도 | 45% … 100% (5% 단위) | 앱 범위와 같음 |
 | 가열 / 살균 / 취침 모드 / 차일드락 | 켜기·끄기 | |
 
+**전원을 켜면 자동으로** 목표 습도 55%, 분무량 3단계, 가열 on, 살균 on으로 맞춥니다 (기기는 켤 때마다 100%·2단계로 돌아감).
+앱이나 본체 버튼으로 켜도 적용됩니다. 원하지 않으면 기기 설정에서 **전원 켤 때 자동 설정**을 끄세요. 값은 [`driver/src/amh.lua`](driver/src/amh.lua)의 `POWER_ON_PRESET`에서 바꿉니다.
+
 검증 (2026-11-22, 허브 V4): SmartThings 명령 → 가습기 → 상태 반영까지 약 0.2초. 앱·본체 버튼 조작도 즉시 반영됩니다.
 
 ## 알려진 제한 / 주의
@@ -81,7 +84,7 @@ Tuya 기반 WiFi 가습기 **AMH-9900UV**를 클라우드 없이, 집 LAN 안에
 
 ```
 driver/      Edge 드라이버 (Lua). config.yml, profiles/, src/, test/
-  src/       init.lua (드라이버), client.lua (연결 유지), amh.lua (DP 매핑),
+  src/       init.lua (드라이버), client.lua (연결 유지), amh.lua (DP 매핑), power_on.lua (켤 때 자동 설정),
              tuya34.lua (프로토콜), transport.lua (소켓), aes.lua, sha256.lua (순수 Lua 암호)
 tools/       Python 도구: 상태 조회, DP 변화 기록, 쓰기 테스트, DP 사양 받기, 테스트 벡터 생성
 docs/        설명서

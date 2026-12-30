@@ -51,6 +51,13 @@ metadata:
   mnmn: SmartThingsCommunity
   vid: c65f171c-7cc6-3a55-9b3b-b1382460ee4f
 preferences:
+  - name: powerOnPreset
+    title: "전원 켤 때 자동 설정"
+    description: "켜질 때마다 목표 습도 55%, 분무량 3단계, 가열·살균 켜짐으로 맞춥니다."
+    required: false
+    preferenceType: boolean
+    definition:
+      default: true
   - name: ipAddress
     title: "가습기 IP 주소"
     description: "예) 192.168.1.50. 공유기에서 이 IP를 고정(DHCP 예약)해 두세요."
